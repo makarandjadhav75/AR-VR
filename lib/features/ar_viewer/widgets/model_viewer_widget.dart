@@ -22,96 +22,23 @@ class ModelViewerWidget extends StatefulWidget {
 }
 
 class _ModelViewerWidgetState extends State<ModelViewerWidget> {
-  bool _isLoading = true;
-  String? _error;
-
   @override
   Widget build(BuildContext context) {
     if (!widget.product.has3DModel || widget.product.arAssetUrl == null) {
       return _buildFallbackView();
     }
 
-    return Stack(
-      children: [
-        ModelViewer(
-          src: widget.product.arAssetUrl!,
-          alt: widget.product.name,
-          autoRotate: widget.autoRotate,
-          cameraControls: true,
-          disableZoom: !widget.enableZoom,
-          backgroundColor: widget.backgroundColor ?? Colors.transparent,
-          ar: true,
-          arModes: const ['scene-viewer', 'webxr', 'quick-look'],
-          loading: Loading.eager,
-          poster: widget.product.imageUrl,
-          onProgress: (progress) {
-            if (progress == 1.0 && _isLoading) {
-              setState(() => _isLoading = false);
-            }
-          },
-          onError: (error) {
-            setState(() {
-              _isLoading = false;
-              _error = error.toString();
-            });
-          },
-        ),
-
-        // Loading Overlay
-        if (_isLoading)
-          Container(
-            color: Colors.black.withOpacity(0.3),
-            child: const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircularProgressIndicator(color: Colors.white),
-                  SizedBox(height: 16),
-                  Text(
-                    'Loading 3D Model...',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-        // Error Overlay
-        if (_error != null)
-          Container(
-            color: Colors.black.withOpacity(0.7),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(
-                    Icons.error_outline,
-                    color: Colors.white,
-                    size: 48,
-                  ),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'Failed to load 3D model',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextButton(
-                    onPressed: () {
-                      setState(() {
-                        _isLoading = true;
-                        _error = null;
-                      });
-                    },
-                    child: const Text('Retry'),
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
+    return ModelViewer(
+      src: widget.product.arAssetUrl!,
+      alt: widget.product.name,
+      autoRotate: widget.autoRotate,
+      cameraControls: true,
+      disableZoom: !widget.enableZoom,
+      backgroundColor: widget.backgroundColor ?? Colors.transparent,
+      ar: true,
+      arModes: const ['scene-viewer', 'webxr', 'quick-look'],
+      loading: Loading.eager,
+      poster: widget.product.imageUrl,
     );
   }
 
@@ -132,7 +59,7 @@ class _ModelViewerWidgetState extends State<ModelViewerWidget> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: AppTheme.accentColor.withOpacity(0.1),
+                color: AppTheme.accentColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Text(
@@ -173,7 +100,7 @@ class Model3DPreviewCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -248,7 +175,7 @@ class Model3DPreviewCard extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
-                          Colors.black.withOpacity(0.7),
+                          Colors.black.withValues(alpha: 0.7),
                         ],
                       ),
                     ),

@@ -29,8 +29,7 @@ dependencies:
   # Image Handling
   cached_network_image: ^3.3.1
   
-  # AR/3D Rendering
-  ar_flutter_plugin: ^0.7.3
+  # 3D Rendering (AR via model_viewer_plus WebXR)
   model_viewer_plus: ^1.8.0
   vector_math: ^2.1.4
   
@@ -44,8 +43,7 @@ dependencies:
   intl: ^0.19.0
   share_plus: ^9.0.0
   path_provider: ^2.1.3
-  permission_handler: ^10.4.5
-  image_gallery_saver: ^2.0.3
+  permission_handler: ^11.3.1
   
   # Icons
   lucide_icons: ^0.257.0
