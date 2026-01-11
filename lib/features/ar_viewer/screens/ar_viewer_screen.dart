@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -7,15 +6,13 @@ import 'package:provider/provider.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:model_viewer_plus/model_viewer_plus.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/utils/helpers.dart';
 import '../../../data/models/models.dart';
 import '../../../data/services/services.dart';
 import '../providers/ar_provider.dart';
 import '../../cart/providers/cart_provider.dart';
 import '../../wishlist/providers/wishlist_provider.dart';
-import '../widgets/ar_controls.dart';
 import '../widgets/ar_product_info_overlay.dart';
 
 class ARViewerScreen extends StatefulWidget {
@@ -27,37 +24,22 @@ class ARViewerScreen extends StatefulWidget {
   State<ARViewerScreen> createState() => _ARViewerScreenState();
 }
 
-class _ARViewerScreenState extends State<ARViewerScreen>
-    with SingleTickerProviderStateMixin {
+class _ARViewerScreenState extends State<ARViewerScreen> {
   final GlobalKey _arViewKey = GlobalKey();
   final MockDataService _dataService = MockDataService();
   
   Product? _product;
-  bool _isPlacementMode = true;
-  bool _showControls = true;
   bool _showProductInfo = false;
-  late AnimationController _animationController;
-  late Animation<double> _fadeAnimation;
+  bool _isARMode = false;
 
   @override
   void initState() {
     super.initState();
     _loadProduct();
-    _initializeAR();
-    
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 300),
-      vsync: this,
-    );
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
-    );
-    _animationController.forward();
   }
 
   @override
   void dispose() {
-    _animationController.dispose();
     context.read<ARProvider>().endSession();
     super.dispose();
   }
@@ -67,10 +49,6 @@ class _ARViewerScreenState extends State<ARViewerScreen>
     if (_product != null) {
       context.read<ARProvider>().setCurrentProduct(_product!);
     }
-  }
-
-  Future<void> _initializeAR() async {
-    await context.read<ARProvider>().initializeSession();
   }
 
   @override
@@ -84,165 +62,62 @@ class _ARViewerScreenState extends State<ARViewerScreen>
 
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Consumer<ARProvider>(
-        builder: (context, arProvider, _) {
-          return Stack(
-            children: [
-              // AR View / Camera Preview Placeholder
-              RepaintBoundary(
-                key: _arViewKey,
-                child: _buildARView(arProvider),
-              ),
-
-              // Top Bar
-              _buildTopBar(),
-
-              // Plane Detection Indicator
-              if (arProvider.isReady && _isPlacementMode)
-                _buildPlaneDetectionIndicator(arProvider),
-
-              // Product Info Overlay
-              if (_showProductInfo)
-                ARProductInfoOverlay(
-                  product: _product!,
-                  onClose: () => setState(() => _showProductInfo = false),
-                  onAddToCart: _addToCart,
-                  onAddToWishlist: _addToWishlist,
-                ),
-
-              // Bottom Controls
-              if (_showControls)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: ARControls(
-                      product: _product!,
-                      isPlacementMode: _isPlacementMode,
-                      onPlaceProduct: _placeProduct,
-                      onCapture: _captureSnapshot,
-                      onToggleInfo: () => setState(() => _showProductInfo = !_showProductInfo),
-                      onReset: _resetScene,
-                    ),
-                  ),
-                ),
-
-              // Instructions Overlay
-              if (arProvider.isReady && _isPlacementMode && arProvider.placedAnchors.isEmpty)
-                _buildInstructionsOverlay(),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildARView(ARProvider arProvider) {
-    // This is a placeholder for the actual AR view
-    // In production, this would be replaced with ar_flutter_plugin's ARView
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Colors.grey[900]!,
-            Colors.grey[800]!,
-          ],
-        ),
-      ),
-      child: Stack(
+      body: Stack(
         children: [
-          // Simulated camera view with grid
-          CustomPaint(
-            size: Size.infinite,
-            painter: _ARGridPainter(),
+          // 3D Model Viewer with AR support
+          RepaintBoundary(
+            key: _arViewKey,
+            child: _build3DModelViewer(),
           ),
 
-          // Placed products visualization
-          if (arProvider.placedAnchors.isNotEmpty)
-            Center(
-              child: _buildPlacedProductPreview(arProvider),
+          // Top Bar
+          _buildTopBar(),
+
+          // Product Info Overlay
+          if (_showProductInfo)
+            ARProductInfoOverlay(
+              product: _product!,
+              onClose: () => setState(() => _showProductInfo = false),
+              onAddToCart: _addToCart,
+              onAddToWishlist: _addToWishlist,
             ),
 
-          // Session state indicator
-          if (arProvider.sessionState == ARSessionState.initializing)
-            const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircularProgressIndicator(color: Colors.white),
-                  SizedBox(height: 16),
-                  Text(
-                    'Initializing AR...',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ],
-              ),
-            ),
+          // Bottom Controls
+          _buildBottomControls(),
         ],
       ),
     );
   }
 
-  Widget _buildPlacedProductPreview(ARProvider arProvider) {
-    final anchor = arProvider.selectedAnchor ?? arProvider.placedAnchors.last;
+  Widget _build3DModelViewer() {
+    // Use model_viewer_plus which has built-in AR via WebXR
+    final modelUrl = _product!.arAssetUrl ?? 
+        'https://modelviewer.dev/shared-assets/models/Astronaut.glb';
     
-    return Transform.scale(
-      scale: anchor.scale,
-      child: Transform.rotate(
-        angle: anchor.rotation * 3.14159 / 180,
-        child: Container(
-          width: 200,
-          height: 200,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: AppTheme.primaryColor.withOpacity(0.3),
-                blurRadius: 20,
-                spreadRadius: 5,
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: Stack(
-              children: [
-                Image.network(
-                  _product!.imageUrl,
-                  fit: BoxFit.cover,
-                  width: 200,
-                  height: 200,
-                ),
-                if (_product!.has3DModel)
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: AppTheme.primaryColor,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: const Text(
-                        '3D',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
+    return Container(
+      color: const Color(0xFF1a1a2e),
+      child: ModelViewer(
+        src: modelUrl,
+        alt: _product!.name,
+        ar: true,
+        arModes: const ['scene-viewer', 'webxr', 'quick-look'],
+        autoRotate: true,
+        cameraControls: true,
+        disableZoom: false,
+        backgroundColor: const Color(0xFF1a1a2e),
+        loading: Loading.lazy,
+        arScale: ArScale.auto,
+        iosSrc: modelUrl,
+        arPlacement: ArPlacement.floor,
+        touchAction: TouchAction.panY,
+        relatedCss: '''
+          #ar-button {
+            background-color: #6366F1;
+            border-radius: 20px;
+            padding: 12px 16px;
+            font-weight: bold;
+          }
+        ''',
       ),
     );
   }
@@ -264,23 +139,45 @@ class _ARViewerScreenState extends State<ARViewerScreen>
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: Text(
-                _product!.name,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w500,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_product!.has3DModel)
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      margin: const EdgeInsets.only(right: 8),
+                      decoration: BoxDecoration(
+                        color: AppTheme.primaryColor,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: const Text(
+                        '3D',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  Text(
+                    _product!.name,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
             ),
             const Spacer(),
 
-            // Toggle Controls
+            // Info Button
             _buildCircularButton(
-              icon: _showControls ? LucideIcons.eyeOff : LucideIcons.eye,
-              onTap: () => setState(() => _showControls = !_showControls),
+              icon: LucideIcons.info,
+              onTap: () => setState(() => _showProductInfo = !_showProductInfo),
             ),
           ],
         ),
@@ -298,7 +195,7 @@ class _ARViewerScreenState extends State<ARViewerScreen>
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: backgroundColor ?? Colors.black.withOpacity(0.5),
+          color: backgroundColor ?? Colors.black.withValues(alpha: 0.5),
           shape: BoxShape.circle,
         ),
         child: Icon(icon, color: Colors.white, size: 22),
@@ -306,39 +203,76 @@ class _ARViewerScreenState extends State<ARViewerScreen>
     );
   }
 
-  Widget _buildPlaneDetectionIndicator(ARProvider arProvider) {
-    final hasPlanes = arProvider.detectedPlanes.isNotEmpty;
-    
+  Widget _buildBottomControls() {
     return Positioned(
-      top: 100,
       left: 0,
       right: 0,
-      child: Center(
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: hasPlanes
-                ? AppTheme.successColor.withOpacity(0.8)
-                : Colors.orange.withOpacity(0.8),
-            borderRadius: BorderRadius.circular(20),
+      bottom: 0,
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.transparent,
+              Colors.black.withValues(alpha: 0.8),
+            ],
           ),
-          child: Row(
+        ),
+        child: SafeArea(
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                hasPlanes ? LucideIcons.checkCircle : LucideIcons.scan,
-                color: Colors.white,
-                size: 16,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                hasPlanes ? 'Surface detected' : 'Scanning for surfaces...',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
+              // Instructions
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                margin: const EdgeInsets.only(bottom: 16),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
                 ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      LucideIcons.hand,
+                      color: Colors.white.withValues(alpha: 0.8),
+                      size: 18,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Drag to rotate • Pinch to zoom • Tap AR button to view in your space',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.8),
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              
+              // Action Buttons
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _buildActionButton(
+                    icon: LucideIcons.camera,
+                    label: 'Capture',
+                    onTap: _captureSnapshot,
+                  ),
+                  _buildActionButton(
+                    icon: LucideIcons.shoppingCart,
+                    label: 'Add to Cart',
+                    onTap: _addToCart,
+                    isPrimary: true,
+                  ),
+                  _buildActionButton(
+                    icon: LucideIcons.heart,
+                    label: 'Wishlist',
+                    onTap: _addToWishlist,
+                  ),
+                ],
               ),
             ],
           ),
@@ -347,43 +281,37 @@ class _ARViewerScreenState extends State<ARViewerScreen>
     );
   }
 
-  Widget _buildInstructionsOverlay() {
-    return Positioned(
-      left: 40,
-      right: 40,
-      bottom: 200,
+  Widget _buildActionButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    bool isPrimary = false,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.7),
-          borderRadius: BorderRadius.circular(16),
+          gradient: isPrimary
+              ? const LinearGradient(
+                  colors: [AppTheme.primaryColor, AppTheme.secondaryColor],
+                )
+              : null,
+          color: isPrimary ? null : Colors.white.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(25),
         ),
-        child: Column(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              LucideIcons.move3d,
-              color: Colors.white,
-              size: 40,
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'Point your camera at a flat surface',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
+            Icon(icon, color: Colors.white, size: 18),
+            const SizedBox(width: 8),
             Text(
-              'Move slowly to help detect ${_product!.has3DModel ? "floor or table" : "wall"} surfaces',
-              style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+              label,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
                 fontSize: 13,
               ),
-              textAlign: TextAlign.center,
             ),
           ],
         ),
@@ -391,42 +319,9 @@ class _ARViewerScreenState extends State<ARViewerScreen>
     );
   }
 
-  void _placeProduct() {
-    final arProvider = context.read<ARProvider>();
-    
-    // Simulate placing product at center
-    arProvider.placeProduct(Matrix4.identity());
-    
-    setState(() {
-      _isPlacementMode = false;
-    });
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Product placed! Use gestures to adjust.'),
-        behavior: SnackBarBehavior.floating,
-        duration: Duration(seconds: 2),
-      ),
-    );
-  }
-
   Future<void> _captureSnapshot() async {
     try {
-      // Request storage permission
-      final status = await Permission.storage.request();
-      if (!status.isGranted) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Storage permission required to save snapshots'),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-        }
-        return;
-      }
-
-      // Capture the AR view
+      // Capture the view
       final boundary = _arViewKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
       if (boundary == null) return;
 
@@ -501,16 +396,6 @@ class _ARViewerScreenState extends State<ARViewerScreen>
     );
   }
 
-  void _resetScene() {
-    final arProvider = context.read<ARProvider>();
-    arProvider.clearAllAnchors();
-    arProvider.resetTransform();
-    
-    setState(() {
-      _isPlacementMode = true;
-    });
-  }
-
   void _addToCart() {
     if (_product == null) return;
     context.read<CartProvider>().addToCart(_product!);
@@ -544,55 +429,4 @@ class _ARViewerScreenState extends State<ARViewerScreen>
       ),
     );
   }
-}
-
-class _ARGridPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.white.withOpacity(0.1)
-      ..strokeWidth = 1;
-
-    const spacing = 50.0;
-
-    // Draw vertical lines
-    for (double x = 0; x < size.width; x += spacing) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
-    }
-
-    // Draw horizontal lines
-    for (double y = 0; y < size.height; y += spacing) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-
-    // Draw center crosshair
-    final centerPaint = Paint()
-      ..color = AppTheme.primaryColor.withOpacity(0.5)
-      ..strokeWidth = 2;
-
-    final centerX = size.width / 2;
-    final centerY = size.height / 2;
-    const crosshairSize = 30.0;
-
-    canvas.drawLine(
-      Offset(centerX - crosshairSize, centerY),
-      Offset(centerX + crosshairSize, centerY),
-      centerPaint,
-    );
-    canvas.drawLine(
-      Offset(centerX, centerY - crosshairSize),
-      Offset(centerX, centerY + crosshairSize),
-      centerPaint,
-    );
-
-    // Draw center circle
-    canvas.drawCircle(
-      Offset(centerX, centerY),
-      8,
-      centerPaint..style = PaintingStyle.stroke,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
