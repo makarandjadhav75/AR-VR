@@ -72,7 +72,7 @@ class UserPreferences {
   const UserPreferences({
     this.darkMode = false,
     this.arTutorialShown = false,
-    this.preferredCurrency = 'USD',
+    this.preferredCurrency = 'INR',
     this.measurementUnit = 'metric',
     this.notificationsEnabled = true,
   });
@@ -81,7 +81,7 @@ class UserPreferences {
     return UserPreferences(
       darkMode: json['dark_mode'] as bool? ?? false,
       arTutorialShown: json['ar_tutorial_shown'] as bool? ?? false,
-      preferredCurrency: json['preferred_currency'] as String? ?? 'USD',
+      preferredCurrency: json['preferred_currency'] as String? ?? 'INR',
       measurementUnit: json['measurement_unit'] as String? ?? 'metric',
       notificationsEnabled: json['notifications_enabled'] as bool? ?? true,
     );

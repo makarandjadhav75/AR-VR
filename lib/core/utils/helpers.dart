@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 class Helpers {
   Helpers._();
 
-  static String formatCurrency(double amount, {String symbol = '\$'}) {
+  static String formatCurrency(double amount, {String symbol = '₹'}) {
     final formatter = NumberFormat.currency(symbol: symbol, decimalDigits: 2);
     return formatter.format(amount);
   }

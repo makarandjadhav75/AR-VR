@@ -37,6 +37,9 @@ class _ModelViewerWidgetState extends State<ModelViewerWidget> {
       backgroundColor: widget.backgroundColor ?? Colors.transparent,
       ar: true,
       arModes: const ['scene-viewer', 'webxr', 'quick-look'],
+      arScale: ArScale.auto,
+      arPlacement: ArPlacement.floor,
+      xrEnvironment: true,
       loading: Loading.eager,
       poster: widget.product.imageUrl,
     );

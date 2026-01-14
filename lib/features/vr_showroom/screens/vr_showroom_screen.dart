@@ -208,7 +208,7 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
           
           // Price
           Text(
-            '\$${product.price.toStringAsFixed(2)}',
+            '₹${product.price.toStringAsFixed(2)}',
             style: TextStyle(
               color: AppTheme.accentColor,
               fontSize: 28,

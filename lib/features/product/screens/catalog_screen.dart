@@ -406,7 +406,7 @@ class _FilterBottomSheet extends StatelessWidget {
             min: 0,
             max: 5000,
             divisions: 50,
-            labels: const RangeLabels('\$0', '\$2000'),
+            labels: const RangeLabels('₹0', '₹2000'),
             onChanged: (values) {},
           ),
           const SizedBox(height: 24),

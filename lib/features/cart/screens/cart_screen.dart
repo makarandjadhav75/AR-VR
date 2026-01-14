@@ -257,7 +257,7 @@ class CartScreen extends StatelessWidget {
             const SizedBox(height: 8),
             _buildSummaryRow(
               'Shipping',
-              cart.subtotal > 100 ? 'FREE' : '\$9.99',
+              cart.subtotal > 100 ? 'FREE' : '₹9.99',
               valueColor: cart.subtotal > 100 ? AppTheme.successColor : null,
             ),
             if (cart.subtotal < 100) ...[

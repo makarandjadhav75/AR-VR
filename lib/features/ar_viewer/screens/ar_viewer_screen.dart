@@ -105,18 +105,38 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
         cameraControls: true,
         disableZoom: false,
         backgroundColor: const Color(0xFF1a1a2e),
-        loading: Loading.lazy,
+        loading: Loading.eager,
         arScale: ArScale.auto,
         iosSrc: modelUrl,
         arPlacement: ArPlacement.floor,
         touchAction: TouchAction.panY,
+        xrEnvironment: true,
         relatedCss: '''
           #ar-button {
-            background-color: #6366F1;
-            border-radius: 20px;
-            padding: 12px 16px;
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+            border-radius: 24px;
+            padding: 14px 24px;
             font-weight: bold;
+            font-size: 16px;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
           }
+          #ar-button:active {
+            background: linear-gradient(135deg, #4F46E5, #7C3AED);
+          }
+        ''',
+        relatedJs: '''
+          const modelViewer = document.querySelector('model-viewer');
+          modelViewer.addEventListener('ar-status', (event) => {
+            if (event.detail.status === 'session-started') {
+              console.log('AR session started - scanning for surfaces');
+            }
+          });
         ''',
       ),
     );
@@ -242,7 +262,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'Drag to rotate • Pinch to zoom • Tap AR button to view in your space',
+                      'Drag to rotate • Pinch to zoom • Tap AR button to scan surfaces and place in your space',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.8),
                         fontSize: 11,
