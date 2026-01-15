@@ -31,6 +31,8 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
   Product? _product;
   bool _showProductInfo = false;
   bool _isARMode = false;
+  bool _isLoading = true;
+  String? _errorMessage;
 
   @override
   void initState() {
@@ -48,6 +50,17 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
     _product = _dataService.getProductById(widget.productId);
     if (_product != null) {
       context.read<ARProvider>().setCurrentProduct(_product!);
+      // Give WebView time to initialize
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted) {
+          setState(() => _isLoading = false);
+        }
+      });
+    } else {
+      setState(() {
+        _isLoading = false;
+        _errorMessage = 'Product not found';
+      });
     }
   }
 
@@ -69,6 +82,30 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
             key: _arViewKey,
             child: _build3DModelViewer(),
           ),
+
+          // Loading Overlay
+          if (_isLoading)
+            Container(
+              color: const Color(0xFF1a1a2e),
+              child: const Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircularProgressIndicator(color: AppTheme.primaryColor),
+                    SizedBox(height: 16),
+                    Text(
+                      'Loading 3D Model...',
+                      style: TextStyle(color: Colors.white70),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'Please ensure you have internet connection',
+                      style: TextStyle(color: Colors.white38, fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+            ),
 
           // Top Bar
           _buildTopBar(),
