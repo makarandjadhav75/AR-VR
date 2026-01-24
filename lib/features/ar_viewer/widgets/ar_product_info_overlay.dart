@@ -52,7 +52,7 @@ class ARProductInfoOverlay extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 16),
-
+                      
                       // Product Info
                       Expanded(
                         child: Column(
@@ -114,7 +114,7 @@ class ARProductInfoOverlay extends StatelessWidget {
                           ],
                         ),
                       ),
-
+                      
                       // Close Button
                       IconButton(
                         icon: const Icon(LucideIcons.x),
@@ -122,7 +122,7 @@ class ARProductInfoOverlay extends StatelessWidget {
                       ),
                     ],
                   ),
-
+                  
                   const SizedBox(height: 16),
                   const Divider(),
                   const SizedBox(height: 16),
@@ -170,7 +170,7 @@ class ARProductInfoOverlay extends StatelessWidget {
                       ],
                     ],
                   ),
-
+                  
                   const SizedBox(height: 16),
 
                   // Dimensions
@@ -241,15 +241,14 @@ class ARProductInfoOverlay extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 12),
-
+                      
                       // Add to Cart Button
                       Expanded(
                         flex: 2,
                         child: ElevatedButton.icon(
                           onPressed: product.inStock ? onAddToCart : null,
                           icon: const Icon(LucideIcons.shoppingCart, size: 18),
-                          label: Text(
-                              product.inStock ? 'Add to Cart' : 'Out of Stock'),
+                          label: Text(product.inStock ? 'Add to Cart' : 'Out of Stock'),
                           style: ElevatedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
                           ),

@@ -36,8 +36,7 @@ class CartProvider extends ChangeNotifier {
   }
 
   Future<void> addToCart(Product product, {int quantity = 1}) async {
-    final existingIndex =
-        _items.indexWhere((item) => item.product.id == product.id);
+    final existingIndex = _items.indexWhere((item) => item.product.id == product.id);
 
     if (existingIndex >= 0) {
       final existingItem = _items[existingIndex];
@@ -102,8 +101,7 @@ class CartProvider extends ChangeNotifier {
   }
 
   int getQuantityInCart(String productId) {
-    final item =
-        _items.where((item) => item.product.id == productId).firstOrNull;
+    final item = _items.where((item) => item.product.id == productId).firstOrNull;
     return item?.quantity ?? 0;
   }
 

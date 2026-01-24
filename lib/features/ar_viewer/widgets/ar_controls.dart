@@ -94,8 +94,7 @@ class ARControls extends StatelessWidget {
               // Scale Control
               Row(
                 children: [
-                  const Icon(LucideIcons.maximize2,
-                      color: Colors.white, size: 18),
+                  const Icon(LucideIcons.maximize2, color: Colors.white, size: 18),
                   const SizedBox(width: 12),
                   const Text(
                     'Scale',
@@ -137,8 +136,7 @@ class ARControls extends StatelessWidget {
               // Rotation Control
               Row(
                 children: [
-                  const Icon(LucideIcons.rotateCw,
-                      color: Colors.white, size: 18),
+                  const Icon(LucideIcons.rotateCw, color: Colors.white, size: 18),
                   const SizedBox(width: 12),
                   const Text(
                     'Rotate',
@@ -184,8 +182,7 @@ class ARControls extends StatelessWidget {
                   _buildQuickAction(
                     icon: LucideIcons.flipHorizontal,
                     label: 'Flip',
-                    onTap: () => arProvider
-                        .updateRotation(arProvider.currentRotation + 180),
+                    onTap: () => arProvider.updateRotation(arProvider.currentRotation + 180),
                   ),
                   const SizedBox(width: 16),
                   _buildQuickAction(
@@ -291,9 +288,7 @@ class ARControls extends StatelessWidget {
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: (isPlacementMode
-                      ? AppTheme.primaryColor
-                      : AppTheme.accentColor)
+              color: (isPlacementMode ? AppTheme.primaryColor : AppTheme.accentColor)
                   .withOpacity(0.4),
               blurRadius: 20,
               spreadRadius: 2,

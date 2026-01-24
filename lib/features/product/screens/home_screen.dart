@@ -96,10 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [
-                          AppTheme.primaryColor,
-                          AppTheme.secondaryColor
-                        ],
+                        colors: [AppTheme.primaryColor, AppTheme.secondaryColor],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -129,8 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(height: 16),
                               ElevatedButton(
-                                onPressed: () => Navigator.pushNamed(
-                                    context, '/ar-products'),
+                                onPressed: () => Navigator.pushNamed(context, '/ar-products'),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.white,
                                   foregroundColor: AppTheme.primaryColor,
@@ -198,36 +194,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildCategoriesSection() {
     final categories = [
-      {
-        'icon': LucideIcons.sofa,
-        'name': 'Furniture',
-        'category': ProductCategory.furniture
-      },
-      {
-        'icon': LucideIcons.monitor,
-        'name': 'Electronics',
-        'category': ProductCategory.electronics
-      },
-      {
-        'icon': LucideIcons.lamp,
-        'name': 'Lighting',
-        'category': ProductCategory.lighting
-      },
-      {
-        'icon': LucideIcons.palette,
-        'name': 'Decor',
-        'category': ProductCategory.decor
-      },
-      {
-        'icon': LucideIcons.refrigerator,
-        'name': 'Appliances',
-        'category': ProductCategory.appliances
-      },
-      {
-        'icon': LucideIcons.trees,
-        'name': 'Outdoor',
-        'category': ProductCategory.outdoor
-      },
+      {'icon': LucideIcons.sofa, 'name': 'Furniture', 'category': ProductCategory.furniture},
+      {'icon': LucideIcons.monitor, 'name': 'Electronics', 'category': ProductCategory.electronics},
+      {'icon': LucideIcons.lamp, 'name': 'Lighting', 'category': ProductCategory.lighting},
+      {'icon': LucideIcons.palette, 'name': 'Decor', 'category': ProductCategory.decor},
+      {'icon': LucideIcons.refrigerator, 'name': 'Appliances', 'category': ProductCategory.appliances},
+      {'icon': LucideIcons.trees, 'name': 'Outdoor', 'category': ProductCategory.outdoor},
     ];
 
     return Padding(
@@ -242,9 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
             final cat = categories[index];
             return GestureDetector(
               onTap: () {
-                context
-                    .read<ProductProvider>()
-                    .setCategory(cat['category'] as ProductCategory);
+                context.read<ProductProvider>().setCategory(cat['category'] as ProductCategory);
                 Navigator.pushNamed(context, '/catalog');
               },
               child: Container(
@@ -285,8 +255,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildSectionHeader(String title, String subtitle,
-      {VoidCallback? onSeeAll}) {
+  Widget _buildSectionHeader(String title, String subtitle, {VoidCallback? onSeeAll}) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Row(
@@ -372,8 +341,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Stack(
               children: [
                 ClipRRect(
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(16)),
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
                   child: Image.network(
                     product.imageUrl,
                     height: 120,
@@ -390,21 +358,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   top: 8,
                   left: 8,
                   child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: product.has3DModel
-                          ? AppTheme.primaryColor
-                          : AppTheme.accentColor,
+                      color: product.has3DModel ? AppTheme.primaryColor : AppTheme.accentColor,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          product.has3DModel
-                              ? LucideIcons.box
-                              : LucideIcons.image,
+                          product.has3DModel ? LucideIcons.box : LucideIcons.image,
                           size: 12,
                           color: Colors.white,
                         ),
@@ -482,8 +445,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 return ProductCard(
                   product: product,
                   isInWishlist: wishlistProvider.isInWishlist(product.id),
-                  onTap: () =>
-                      Navigator.pushNamed(context, '/product/${product.id}'),
+                  onTap: () => Navigator.pushNamed(context, '/product/${product.id}'),
                   onAddToCart: () {
                     cartProvider.addToCart(product);
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -492,14 +454,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         behavior: SnackBarBehavior.floating,
                         action: SnackBarAction(
                           label: 'View Cart',
-                          onPressed: () =>
-                              Navigator.pushNamed(context, '/cart'),
+                          onPressed: () => Navigator.pushNamed(context, '/cart'),
                         ),
                       ),
                     );
                   },
-                  onToggleWishlist: () =>
-                      wishlistProvider.toggleWishlist(product),
+                  onToggleWishlist: () => wishlistProvider.toggleWishlist(product),
                 );
               },
               childCount: productProvider.featuredProducts.length,

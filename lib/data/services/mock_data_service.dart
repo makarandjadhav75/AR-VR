@@ -5,12 +5,10 @@ class MockDataService {
     Product(
       id: '1',
       name: 'Modern Leather Sofa',
-      description:
-          'Elegant 3-seater leather sofa with premium Italian leather upholstery. Features deep cushioning and solid wood frame for lasting comfort and durability.',
+      description: 'Elegant 3-seater leather sofa with premium Italian leather upholstery. Features deep cushioning and solid wood frame for lasting comfort and durability.',
       price: 1299.99,
       originalPrice: 1599.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800',
         'https://images.unsplash.com/photo-1550254478-ead40cc54513?w=800',
@@ -19,8 +17,7 @@ class MockDataService {
       category: ProductCategory.furniture,
       arAssetType: ARAssetType.model3D,
       arAssetUrl: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb',
-      dimensions:
-          const ProductDimensions(width: 2.2, height: 0.85, depth: 0.95),
+      dimensions: const ProductDimensions(width: 2.2, height: 0.85, depth: 0.95),
       rating: 4.8,
       reviewCount: 256,
       inStock: true,
@@ -37,11 +34,9 @@ class MockDataService {
     Product(
       id: '2',
       name: 'Minimalist Coffee Table',
-      description:
-          'Scandinavian-inspired coffee table with clean lines and natural oak finish. Perfect centerpiece for modern living spaces.',
+      description: 'Scandinavian-inspired coffee table with clean lines and natural oak finish. Perfect centerpiece for modern living spaces.',
       price: 349.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800',
         'https://images.unsplash.com/photo-1532372320572-cda25653a26d?w=800',
@@ -60,19 +55,16 @@ class MockDataService {
     Product(
       id: '3',
       name: 'Smart LED Floor Lamp',
-      description:
-          'WiFi-enabled floor lamp with adjustable color temperature and brightness. Compatible with Alexa and Google Home.',
+      description: 'WiFi-enabled floor lamp with adjustable color temperature and brightness. Compatible with Alexa and Google Home.',
       price: 189.99,
       originalPrice: 229.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800',
       ],
       category: ProductCategory.lighting,
       arAssetType: ARAssetType.image2D,
-      arAssetUrl:
-          'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800',
+      arAssetUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800',
       dimensions: const ProductDimensions(width: 0.3, height: 1.65, depth: 0.3),
       rating: 4.4,
       reviewCount: 423,
@@ -90,12 +82,10 @@ class MockDataService {
     Product(
       id: '4',
       name: 'Ergonomic Office Chair',
-      description:
-          'Premium ergonomic chair with lumbar support, adjustable armrests, and breathable mesh back. Perfect for long work sessions.',
+      description: 'Premium ergonomic chair with lumbar support, adjustable armrests, and breathable mesh back. Perfect for long work sessions.',
       price: 549.99,
       originalPrice: 699.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=800',
         'https://images.unsplash.com/photo-1589384267710-7a170981ca78?w=800',
@@ -103,8 +93,7 @@ class MockDataService {
       category: ProductCategory.furniture,
       arAssetType: ARAssetType.model3D,
       arAssetUrl: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb',
-      dimensions:
-          const ProductDimensions(width: 0.68, height: 1.15, depth: 0.68),
+      dimensions: const ProductDimensions(width: 0.68, height: 1.15, depth: 0.68),
       rating: 4.9,
       reviewCount: 892,
       inStock: true,
@@ -121,20 +110,16 @@ class MockDataService {
     Product(
       id: '5',
       name: 'Ceramic Plant Pot Set',
-      description:
-          'Set of 3 handcrafted ceramic pots in varying sizes. Features drainage holes and matching saucers.',
+      description: 'Set of 3 handcrafted ceramic pots in varying sizes. Features drainage holes and matching saucers.',
       price: 79.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800',
       ],
       category: ProductCategory.decor,
       arAssetType: ARAssetType.image2D,
-      arAssetUrl:
-          'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800',
-      dimensions:
-          const ProductDimensions(width: 0.25, height: 0.3, depth: 0.25),
+      arAssetUrl: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800',
+      dimensions: const ProductDimensions(width: 0.25, height: 0.3, depth: 0.25),
       rating: 4.3,
       reviewCount: 156,
       inStock: true,
@@ -145,21 +130,17 @@ class MockDataService {
     Product(
       id: '6',
       name: '4K Smart TV 55"',
-      description:
-          'Ultra HD Smart TV with HDR10+, Dolby Vision, and built-in streaming apps. Slim bezel design for immersive viewing.',
+      description: 'Ultra HD Smart TV with HDR10+, Dolby Vision, and built-in streaming apps. Slim bezel design for immersive viewing.',
       price: 799.99,
       originalPrice: 999.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800',
       ],
       category: ProductCategory.electronics,
       arAssetType: ARAssetType.image2D,
-      arAssetUrl:
-          'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800',
-      dimensions:
-          const ProductDimensions(width: 1.23, height: 0.71, depth: 0.06),
+      arAssetUrl: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800',
+      dimensions: const ProductDimensions(width: 1.23, height: 0.71, depth: 0.06),
       rating: 4.7,
       reviewCount: 1245,
       inStock: true,
@@ -176,11 +157,9 @@ class MockDataService {
     Product(
       id: '7',
       name: 'Wooden Bookshelf',
-      description:
-          'Solid walnut bookshelf with 5 adjustable shelves. Industrial design with metal accents.',
+      description: 'Solid walnut bookshelf with 5 adjustable shelves. Industrial design with metal accents.',
       price: 429.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1594620302200-9a762244a156?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1594620302200-9a762244a156?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1594620302200-9a762244a156?w=800',
       ],
@@ -198,12 +177,10 @@ class MockDataService {
     Product(
       id: '8',
       name: 'Outdoor Patio Set',
-      description:
-          '4-piece outdoor furniture set including 2 chairs, loveseat, and coffee table. Weather-resistant wicker with cushions.',
+      description: '4-piece outdoor furniture set including 2 chairs, loveseat, and coffee table. Weather-resistant wicker with cushions.',
       price: 899.99,
       originalPrice: 1199.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800',
       ],
@@ -221,18 +198,15 @@ class MockDataService {
     Product(
       id: '9',
       name: 'Abstract Wall Art',
-      description:
-          'Large canvas print featuring contemporary abstract design. Ready to hang with included hardware.',
+      description: 'Large canvas print featuring contemporary abstract design. Ready to hang with included hardware.',
       price: 149.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1549887534-1541e9326642?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1549887534-1541e9326642?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1549887534-1541e9326642?w=800',
       ],
       category: ProductCategory.decor,
       arAssetType: ARAssetType.image2D,
-      arAssetUrl:
-          'https://images.unsplash.com/photo-1549887534-1541e9326642?w=800',
+      arAssetUrl: 'https://images.unsplash.com/photo-1549887534-1541e9326642?w=800',
       dimensions: const ProductDimensions(width: 1.2, height: 0.8, depth: 0.04),
       rating: 4.2,
       reviewCount: 89,
@@ -244,20 +218,17 @@ class MockDataService {
     Product(
       id: '10',
       name: 'Robot Vacuum Cleaner',
-      description:
-          'Smart robot vacuum with LiDAR navigation, auto-empty dock, and app control. Cleans carpets and hard floors.',
+      description: 'Smart robot vacuum with LiDAR navigation, auto-empty dock, and app control. Cleans carpets and hard floors.',
       price: 599.99,
       originalPrice: 749.99,
-      imageUrl:
-          'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800',
+      imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800',
       galleryImages: [
         'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800',
       ],
       category: ProductCategory.appliances,
       arAssetType: ARAssetType.model3D,
       arAssetUrl: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb',
-      dimensions:
-          const ProductDimensions(width: 0.35, height: 0.1, depth: 0.35),
+      dimensions: const ProductDimensions(width: 0.35, height: 0.1, depth: 0.35),
       rating: 4.8,
       reviewCount: 567,
       inStock: true,
@@ -289,12 +260,10 @@ class MockDataService {
 
     if (search != null && search.isNotEmpty) {
       final query = search.toLowerCase();
-      filtered = filtered
-          .where((p) =>
-              p.name.toLowerCase().contains(query) ||
-              p.description.toLowerCase().contains(query) ||
-              p.tags.any((tag) => tag.toLowerCase().contains(query)))
-          .toList();
+      filtered = filtered.where((p) =>
+          p.name.toLowerCase().contains(query) ||
+          p.description.toLowerCase().contains(query) ||
+          p.tags.any((tag) => tag.toLowerCase().contains(query))).toList();
     }
 
     if (hasARSupport == true) {
@@ -344,11 +313,17 @@ class MockDataService {
   }
 
   List<Product> getFeaturedProducts({int limit = 6}) {
-    return _products.where((p) => p.rating >= 4.5).take(limit).toList();
+    return _products
+        .where((p) => p.rating >= 4.5)
+        .take(limit)
+        .toList();
   }
 
   List<Product> getARProducts({int limit = 10}) {
-    return _products.where((p) => p.hasARSupport).take(limit).toList();
+    return _products
+        .where((p) => p.hasARSupport)
+        .take(limit)
+        .toList();
   }
 
   List<ProductCategory> getCategories() {
