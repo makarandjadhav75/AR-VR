@@ -33,6 +33,36 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
   bool _isARMode = false;
   bool _isLoading = true;
   String? _errorMessage;
+  
+  // New feature states
+  bool _showDimensions = false;
+  bool _isFullscreen = false;
+  bool _isAutoRotating = true;
+  bool _showColorPicker = false;
+  bool _showLightingOptions = false;
+  int _selectedColorIndex = 0;
+  int _selectedLightingIndex = 0;
+  double _exposureValue = 1.0;
+  
+  // Color variants for products
+  final List<Color> _colorVariants = [
+    const Color(0xFF1a1a2e),  // Default dark
+    const Color(0xFF4A5568),  // Gray
+    const Color(0xFF2D3748),  // Dark gray
+    const Color(0xFF1A365D),  // Navy
+    const Color(0xFF234E52),  // Teal
+    const Color(0xFF5B2C6F),  // Purple
+    const Color(0xFF7B341E),  // Brown
+    const Color(0xFF22543D),  // Green
+  ];
+  
+  // Lighting presets
+  final List<Map<String, dynamic>> _lightingPresets = [
+    {'name': 'Studio', 'icon': LucideIcons.lightbulb, 'env': 'neutral'},
+    {'name': 'Outdoor', 'icon': LucideIcons.sun, 'env': 'legacy'},
+    {'name': 'Night', 'icon': LucideIcons.moon, 'env': 'neutral'},
+    {'name': 'Warm', 'icon': LucideIcons.flame, 'env': 'legacy'},
+  ];
 
   @override
   void initState() {
@@ -119,8 +149,24 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
               onAddToWishlist: _addToWishlist,
             ),
 
-          // Bottom Controls
-          _buildBottomControls(),
+          // Dimensions Overlay
+          if (_showDimensions && _product!.dimensions != null)
+            _buildDimensionsOverlay(),
+
+          // Color Picker Panel
+          if (_showColorPicker)
+            _buildColorPickerPanel(),
+
+          // Lighting Options Panel
+          if (_showLightingOptions)
+            _buildLightingPanel(),
+
+          // Bottom Controls (hide in fullscreen)
+          if (!_isFullscreen)
+            _buildBottomControls(),
+
+          // Side Controls
+          _buildSideControls(),
         ],
       ),
     );
@@ -131,23 +177,26 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
     final modelUrl = _product!.arAssetUrl ?? 
         'https://modelviewer.dev/shared-assets/models/Astronaut.glb';
     
+    final selectedColor = _colorVariants[_selectedColorIndex];
+    
     return Container(
-      color: const Color(0xFF1a1a2e),
+      color: selectedColor,
       child: ModelViewer(
         src: modelUrl,
         alt: _product!.name,
         ar: true,
         arModes: const ['scene-viewer', 'webxr', 'quick-look'],
-        autoRotate: true,
+        autoRotate: _isAutoRotating,
         cameraControls: true,
         disableZoom: false,
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: selectedColor,
         loading: Loading.eager,
         arScale: ArScale.auto,
         iosSrc: modelUrl,
         arPlacement: ArPlacement.floor,
         touchAction: TouchAction.panY,
         xrEnvironment: true,
+        exposure: _exposureValue,
         relatedCss: '''
           #ar-button {
             background: linear-gradient(135deg, #6366F1, #8B5CF6);
@@ -166,6 +215,13 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
           #ar-button:active {
             background: linear-gradient(135deg, #4F46E5, #7C3AED);
           }
+          .dimension-label {
+            background: rgba(99, 102, 241, 0.9);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+          }
         ''',
         relatedJs: '''
           const modelViewer = document.querySelector('model-viewer');
@@ -174,12 +230,30 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
               console.log('AR session started - scanning for surfaces');
             }
           });
+          modelViewer.addEventListener('load', () => {
+            console.log('Model loaded successfully');
+          });
         ''',
       ),
     );
   }
 
   Widget _buildTopBar() {
+    if (_isFullscreen) {
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Align(
+            alignment: Alignment.topRight,
+            child: _buildCircularButton(
+              icon: LucideIcons.minimize2,
+              onTap: () => setState(() => _isFullscreen = false),
+            ),
+          ),
+        ),
+      );
+    }
+    
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -230,6 +304,13 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
               ),
             ),
             const Spacer(),
+
+            // Fullscreen Button
+            _buildCircularButton(
+              icon: LucideIcons.maximize2,
+              onTap: () => setState(() => _isFullscreen = true),
+            ),
+            const SizedBox(width: 8),
 
             // Info Button
             _buildCircularButton(
@@ -483,6 +564,361 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
               : '${_product!.name} removed from wishlist',
         ),
         behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  // Side Controls - Color, Lighting, Dimensions, Auto-rotate
+  Widget _buildSideControls() {
+    return Positioned(
+      right: 16,
+      top: MediaQuery.of(context).size.height * 0.35,
+      child: Column(
+        children: [
+          // Auto Rotate Toggle
+          _buildSideButton(
+            icon: _isAutoRotating ? LucideIcons.pause : LucideIcons.play,
+            label: _isAutoRotating ? 'Pause' : 'Rotate',
+            isActive: _isAutoRotating,
+            onTap: () => setState(() => _isAutoRotating = !_isAutoRotating),
+          ),
+          const SizedBox(height: 12),
+          
+          // Color Picker
+          _buildSideButton(
+            icon: LucideIcons.palette,
+            label: 'Color',
+            isActive: _showColorPicker,
+            onTap: () => setState(() {
+              _showColorPicker = !_showColorPicker;
+              _showLightingOptions = false;
+            }),
+          ),
+          const SizedBox(height: 12),
+          
+          // Lighting Options
+          _buildSideButton(
+            icon: LucideIcons.sun,
+            label: 'Light',
+            isActive: _showLightingOptions,
+            onTap: () => setState(() {
+              _showLightingOptions = !_showLightingOptions;
+              _showColorPicker = false;
+            }),
+          ),
+          const SizedBox(height: 12),
+          
+          // Dimensions Toggle
+          if (_product!.dimensions != null)
+            _buildSideButton(
+              icon: LucideIcons.ruler,
+              label: 'Size',
+              isActive: _showDimensions,
+              onTap: () => setState(() => _showDimensions = !_showDimensions),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSideButton({
+    required IconData icon,
+    required String label,
+    required bool isActive,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: isActive 
+              ? AppTheme.primaryColor 
+              : Colors.black.withValues(alpha: 0.5),
+          borderRadius: BorderRadius.circular(12),
+          border: isActive 
+              ? Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.5), width: 2)
+              : null,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: Colors.white, size: 20),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 10,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Dimensions Overlay
+  Widget _buildDimensionsOverlay() {
+    final dimensions = _product!.dimensions!;
+    return Positioned(
+      left: 20,
+      top: MediaQuery.of(context).size.height * 0.4,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.7),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.3)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(LucideIcons.ruler, color: AppTheme.primaryColor, size: 16),
+                const SizedBox(width: 8),
+                const Text(
+                  'Dimensions',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _buildDimensionRow('Width', dimensions.width, dimensions.unit),
+            const SizedBox(height: 6),
+            _buildDimensionRow('Height', dimensions.height, dimensions.unit),
+            const SizedBox(height: 6),
+            _buildDimensionRow('Depth', dimensions.depth, dimensions.unit),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppTheme.primaryColor.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Text(
+                dimensions.formatted,
+                style: TextStyle(
+                  color: AppTheme.primaryColor,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDimensionRow(String label, double value, String unit) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          width: 50,
+          child: Text(
+            label,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.7),
+              fontSize: 12,
+            ),
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Text(
+            '${value.toStringAsFixed(2)} $unit',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Color Picker Panel
+  Widget _buildColorPickerPanel() {
+    return Positioned(
+      right: 80,
+      top: MediaQuery.of(context).size.height * 0.35,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.8),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Background',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: List.generate(_colorVariants.length, (index) {
+                final isSelected = _selectedColorIndex == index;
+                return GestureDetector(
+                  onTap: () => setState(() => _selectedColorIndex = index),
+                  child: Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: _colorVariants[index],
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: isSelected ? AppTheme.primaryColor : Colors.white.withValues(alpha: 0.3),
+                        width: isSelected ? 3 : 1,
+                      ),
+                      boxShadow: isSelected ? [
+                        BoxShadow(
+                          color: AppTheme.primaryColor.withValues(alpha: 0.5),
+                          blurRadius: 8,
+                        ),
+                      ] : null,
+                    ),
+                    child: isSelected 
+                        ? const Icon(LucideIcons.check, color: Colors.white, size: 16)
+                        : null,
+                  ),
+                );
+              }),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Lighting Options Panel
+  Widget _buildLightingPanel() {
+    return Positioned(
+      right: 80,
+      top: MediaQuery.of(context).size.height * 0.35 + 60,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.8),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Lighting',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(height: 10),
+            
+            // Lighting Presets
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: List.generate(_lightingPresets.length, (index) {
+                final preset = _lightingPresets[index];
+                final isSelected = _selectedLightingIndex == index;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: GestureDetector(
+                    onTap: () => setState(() => _selectedLightingIndex = index),
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: isSelected 
+                            ? AppTheme.primaryColor 
+                            : Colors.white.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            preset['icon'] as IconData,
+                            color: Colors.white,
+                            size: 18,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            preset['name'] as String,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 9,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }),
+            ),
+            
+            const SizedBox(height: 12),
+            
+            // Exposure Slider
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(LucideIcons.sunDim, color: Colors.white, size: 14),
+                SizedBox(
+                  width: 120,
+                  child: SliderTheme(
+                    data: SliderTheme.of(context).copyWith(
+                      activeTrackColor: AppTheme.primaryColor,
+                      inactiveTrackColor: Colors.white.withValues(alpha: 0.3),
+                      thumbColor: AppTheme.primaryColor,
+                      trackHeight: 3,
+                      thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
+                    ),
+                    child: Slider(
+                      value: _exposureValue,
+                      min: 0.1,
+                      max: 2.0,
+                      onChanged: (value) => setState(() => _exposureValue = value),
+                    ),
+                  ),
+                ),
+                const Icon(LucideIcons.sun, color: Colors.white, size: 14),
+              ],
+            ),
+            Text(
+              'Exposure: ${(_exposureValue * 100).toInt()}%',
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.7),
+                fontSize: 10,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
