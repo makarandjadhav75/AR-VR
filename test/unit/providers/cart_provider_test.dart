@@ -71,7 +71,8 @@ void main() {
 
     test('subtotal calculates correctly', () async {
       await cartProvider.addToCart(testProduct1); // 999.99
-      await cartProvider.addToCart(testProduct2, quantity: 2); // 149.99 * 2 = 299.98
+      await cartProvider.addToCart(testProduct2,
+          quantity: 2); // 149.99 * 2 = 299.98
 
       expect(cartProvider.subtotal, closeTo(1299.97, 0.01));
     });

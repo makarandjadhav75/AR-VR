@@ -49,7 +49,8 @@ class ProductCard extends StatelessWidget {
                 children: [
                   // Product Image
                   ClipRRect(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                    borderRadius:
+                        const BorderRadius.vertical(top: Radius.circular(16)),
                     child: CachedNetworkImage(
                       imageUrl: product.imageUrl,
                       width: double.infinity,
@@ -63,7 +64,8 @@ class ProductCard extends StatelessWidget {
                       ),
                       errorWidget: (context, url, error) => Container(
                         color: Colors.grey[100],
-                        child: const Icon(Icons.image_not_supported, color: Colors.grey),
+                        child: const Icon(Icons.image_not_supported,
+                            color: Colors.grey),
                       ),
                     ),
                   ),
@@ -74,7 +76,8 @@ class ProductCard extends StatelessWidget {
                       top: 8,
                       left: 8,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
                           color: product.has3DModel
                               ? AppTheme.primaryColor
@@ -85,7 +88,9 @@ class ProductCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              product.has3DModel ? LucideIcons.box : LucideIcons.image,
+                              product.has3DModel
+                                  ? LucideIcons.box
+                                  : LucideIcons.image,
                               size: 12,
                               color: Colors.white,
                             ),
@@ -109,7 +114,8 @@ class ProductCard extends StatelessWidget {
                       top: 8,
                       right: 8,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
                           color: AppTheme.errorColor,
                           borderRadius: BorderRadius.circular(6),
@@ -144,9 +150,13 @@ class ProductCard extends StatelessWidget {
                           ],
                         ),
                         child: Icon(
-                          isInWishlist ? LucideIcons.heartOff : LucideIcons.heart,
+                          isInWishlist
+                              ? LucideIcons.heartOff
+                              : LucideIcons.heart,
                           size: 18,
-                          color: isInWishlist ? AppTheme.errorColor : AppTheme.textSecondary,
+                          color: isInWishlist
+                              ? AppTheme.errorColor
+                              : AppTheme.textSecondary,
                         ),
                       ),
                     ),
@@ -179,7 +189,8 @@ class ProductCard extends StatelessWidget {
                     // Rating
                     Row(
                       children: [
-                        const Icon(LucideIcons.star, size: 12, color: Colors.amber),
+                        const Icon(LucideIcons.star,
+                            size: 12, color: Colors.amber),
                         const SizedBox(width: 4),
                         Text(
                           product.rating.toStringAsFixed(1),
@@ -210,7 +221,8 @@ class ProductCard extends StatelessWidget {
                             children: [
                               if (product.hasDiscount)
                                 Text(
-                                  Helpers.formatCurrency(product.originalPrice!),
+                                  Helpers.formatCurrency(
+                                      product.originalPrice!),
                                   style: const TextStyle(
                                     fontSize: 11,
                                     color: AppTheme.textTertiary,
@@ -291,7 +303,8 @@ class ProductCardHorizontal extends StatelessWidget {
           children: [
             // Image
             ClipRRect(
-              borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
+              borderRadius:
+                  const BorderRadius.horizontal(left: Radius.circular(12)),
               child: CachedNetworkImage(
                 imageUrl: product.imageUrl,
                 width: 120,
@@ -311,7 +324,8 @@ class ProductCardHorizontal extends StatelessWidget {
                       children: [
                         if (product.hasARSupport)
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
                             margin: const EdgeInsets.only(right: 8),
                             decoration: BoxDecoration(
                               color: AppTheme.primaryColor.withOpacity(0.1),
@@ -342,7 +356,8 @@ class ProductCardHorizontal extends StatelessWidget {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Icon(LucideIcons.star, size: 12, color: Colors.amber),
+                        const Icon(LucideIcons.star,
+                            size: 12, color: Colors.amber),
                         const SizedBox(width: 4),
                         Text(
                           '${product.rating} (${product.reviewCount})',

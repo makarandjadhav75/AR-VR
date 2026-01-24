@@ -49,7 +49,8 @@ class ApiService {
       if (sortBy != null) queryParams['sort_by'] = sortBy;
       if (hasARSupport != null) queryParams['has_ar'] = hasARSupport;
 
-      final response = await _dio.get('/products', queryParameters: queryParams);
+      final response =
+          await _dio.get('/products', queryParameters: queryParams);
       final List<dynamic> data = response.data['data'];
       return data.map((json) => Product.fromJson(json)).toList();
     } on DioException catch (e) {
@@ -91,7 +92,8 @@ class ApiService {
     }
   }
 
-  Future<void> trackARView(String productId, {
+  Future<void> trackARView(
+    String productId, {
     required Duration viewDuration,
     required bool placedInScene,
     required bool snapshotTaken,

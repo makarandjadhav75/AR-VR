@@ -68,8 +68,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
           // Products Grid
           Expanded(
             child: Consumer3<ProductProvider, CartProvider, WishlistProvider>(
-              builder: (context, productProvider, cartProvider, wishlistProvider, _) {
-                if (productProvider.isLoading && productProvider.products.isEmpty) {
+              builder: (context, productProvider, cartProvider,
+                  wishlistProvider, _) {
+                if (productProvider.isLoading &&
+                    productProvider.products.isEmpty) {
                   return const ProductGridShimmer();
                 }
 
@@ -88,7 +90,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   child: GridView.builder(
                     controller: _scrollController,
                     padding: const EdgeInsets.all(16),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       childAspectRatio: 0.7,
                       crossAxisSpacing: 12,
@@ -110,7 +113,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       return ProductCard(
                         product: product,
                         isInWishlist: wishlistProvider.isInWishlist(product.id),
-                        onTap: () => Navigator.pushNamed(context, '/product/${product.id}'),
+                        onTap: () => Navigator.pushNamed(
+                            context, '/product/${product.id}'),
                         onAddToCart: () {
                           cartProvider.addToCart(product);
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -120,7 +124,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             ),
                           );
                         },
-                        onToggleWishlist: () => wishlistProvider.toggleWishlist(product),
+                        onToggleWishlist: () =>
+                            wishlistProvider.toggleWishlist(product),
                       );
                     },
                   ),
@@ -317,7 +322,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   title: Text(sort['label']!),
                   selected: provider.sortBy == sort['value'],
                   trailing: provider.sortBy == sort['value']
-                      ? const Icon(LucideIcons.check, color: AppTheme.primaryColor)
+                      ? const Icon(LucideIcons.check,
+                          color: AppTheme.primaryColor)
                       : null,
                   onTap: () {
                     provider.setSortBy(sort['value']!);
@@ -448,18 +454,21 @@ class _FilterBottomSheet extends StatelessWidget {
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
-            children: [4.5, 4.0, 3.5, 3.0].map((rating) => FilterChip(
-                  label: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(LucideIcons.star, size: 14, color: Colors.amber),
-                      const SizedBox(width: 4),
-                      Text('$rating+'),
-                    ],
-                  ),
-                  selected: false,
-                  onSelected: (selected) {},
-                )).toList(),
+            children: [4.5, 4.0, 3.5, 3.0]
+                .map((rating) => FilterChip(
+                      label: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(LucideIcons.star,
+                              size: 14, color: Colors.amber),
+                          const SizedBox(width: 4),
+                          Text('$rating+'),
+                        ],
+                      ),
+                      selected: false,
+                      onSelected: (selected) {},
+                    ))
+                .toList(),
           ),
           const SizedBox(height: 32),
 

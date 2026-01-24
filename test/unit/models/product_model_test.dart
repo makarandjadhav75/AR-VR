@@ -75,7 +75,9 @@ void main() {
       expect(productWithoutDiscount.discountPercentage, 0);
     });
 
-    test('hasARSupport returns true when arAssetType is not none and arAssetUrl exists', () {
+    test(
+        'hasARSupport returns true when arAssetType is not none and arAssetUrl exists',
+        () {
       expect(testProduct.hasARSupport, isTrue);
     });
 

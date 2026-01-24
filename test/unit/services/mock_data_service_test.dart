@@ -35,7 +35,8 @@ void main() {
     });
 
     test('getProducts with category filter returns filtered products', () {
-      final furnitureProducts = dataService.getProducts(category: ProductCategory.furniture);
+      final furnitureProducts =
+          dataService.getProducts(category: ProductCategory.furniture);
 
       expect(furnitureProducts, isNotEmpty);
       for (final product in furnitureProducts) {
@@ -158,7 +159,8 @@ void main() {
       final products = dataService.getProducts(sortBy: 'rating');
 
       for (int i = 0; i < products.length - 1; i++) {
-        expect(products[i].rating, greaterThanOrEqualTo(products[i + 1].rating));
+        expect(
+            products[i].rating, greaterThanOrEqualTo(products[i + 1].rating));
       }
     });
 
@@ -168,7 +170,7 @@ void main() {
 
       expect(page1.length, 3);
       expect(page2.length, lessThanOrEqualTo(3));
-      
+
       // Ensure no overlap
       final page1Ids = page1.map((p) => p.id).toSet();
       final page2Ids = page2.map((p) => p.id).toSet();

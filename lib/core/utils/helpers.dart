@@ -77,7 +77,8 @@ class Helpers {
     );
   }
 
-  static double calculateDiscountPercentage(double original, double discounted) {
+  static double calculateDiscountPercentage(
+      double original, double discounted) {
     if (original <= 0) return 0;
     return ((original - discounted) / original * 100).roundToDouble();
   }

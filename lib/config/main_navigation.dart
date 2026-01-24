@@ -89,7 +89,9 @@ class _MainNavigationState extends State<MainNavigation> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primaryColor.withOpacity(0.1) : Colors.transparent,
+          color: isSelected
+              ? AppTheme.primaryColor.withOpacity(0.1)
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
@@ -100,7 +102,9 @@ class _MainNavigationState extends State<MainNavigation> {
               children: [
                 Icon(
                   icon,
-                  color: isSelected ? AppTheme.primaryColor : AppTheme.textTertiary,
+                  color: isSelected
+                      ? AppTheme.primaryColor
+                      : AppTheme.textTertiary,
                   size: 24,
                 ),
                 if (badgeCount > 0)
@@ -136,7 +140,8 @@ class _MainNavigationState extends State<MainNavigation> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                color: isSelected ? AppTheme.primaryColor : AppTheme.textTertiary,
+                color:
+                    isSelected ? AppTheme.primaryColor : AppTheme.textTertiary,
               ),
             ),
           ],
@@ -155,7 +160,10 @@ class _MainNavigationState extends State<MainNavigation> {
           gradient: LinearGradient(
             colors: isSelected
                 ? [AppTheme.primaryColor, AppTheme.secondaryColor]
-                : [AppTheme.primaryColor.withOpacity(0.8), AppTheme.secondaryColor.withOpacity(0.8)],
+                : [
+                    AppTheme.primaryColor.withOpacity(0.8),
+                    AppTheme.secondaryColor.withOpacity(0.8)
+                  ],
           ),
           shape: BoxShape.circle,
           boxShadow: [
