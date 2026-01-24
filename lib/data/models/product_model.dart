@@ -64,8 +64,7 @@ class Product {
     return ((originalPrice! - price) / originalPrice! * 100).roundToDouble();
   }
 
-  bool get hasARSupport =>
-      arAssetType != ARAssetType.none && arAssetUrl != null;
+  bool get hasARSupport => arAssetType != ARAssetType.none && arAssetUrl != null;
 
   bool get has3DModel => arAssetType == ARAssetType.model3D;
 

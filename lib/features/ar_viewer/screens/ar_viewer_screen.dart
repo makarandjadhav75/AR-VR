@@ -27,13 +27,13 @@ class ARViewerScreen extends StatefulWidget {
 class _ARViewerScreenState extends State<ARViewerScreen> {
   final GlobalKey _arViewKey = GlobalKey();
   final MockDataService _dataService = MockDataService();
-
+  
   Product? _product;
   bool _showProductInfo = false;
   bool _isARMode = false;
   bool _isLoading = true;
   String? _errorMessage;
-
+  
   // New feature states
   bool _showDimensions = false;
   bool _isFullscreen = false;
@@ -43,19 +43,19 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
   int _selectedColorIndex = 0;
   int _selectedLightingIndex = 0;
   double _exposureValue = 1.0;
-
+  
   // Color variants for products
   final List<Color> _colorVariants = [
-    const Color(0xFF1a1a2e), // Default dark
-    const Color(0xFF4A5568), // Gray
-    const Color(0xFF2D3748), // Dark gray
-    const Color(0xFF1A365D), // Navy
-    const Color(0xFF234E52), // Teal
-    const Color(0xFF5B2C6F), // Purple
-    const Color(0xFF7B341E), // Brown
-    const Color(0xFF22543D), // Green
+    const Color(0xFF1a1a2e),  // Default dark
+    const Color(0xFF4A5568),  // Gray
+    const Color(0xFF2D3748),  // Dark gray
+    const Color(0xFF1A365D),  // Navy
+    const Color(0xFF234E52),  // Teal
+    const Color(0xFF5B2C6F),  // Purple
+    const Color(0xFF7B341E),  // Brown
+    const Color(0xFF22543D),  // Green
   ];
-
+  
   // Lighting presets
   final List<Map<String, dynamic>> _lightingPresets = [
     {'name': 'Studio', 'icon': LucideIcons.lightbulb, 'env': 'neutral'},
@@ -154,13 +154,16 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
             _buildDimensionsOverlay(),
 
           // Color Picker Panel
-          if (_showColorPicker) _buildColorPickerPanel(),
+          if (_showColorPicker)
+            _buildColorPickerPanel(),
 
           // Lighting Options Panel
-          if (_showLightingOptions) _buildLightingPanel(),
+          if (_showLightingOptions)
+            _buildLightingPanel(),
 
           // Bottom Controls (hide in fullscreen)
-          if (!_isFullscreen) _buildBottomControls(),
+          if (!_isFullscreen)
+            _buildBottomControls(),
 
           // Side Controls
           _buildSideControls(),
@@ -171,11 +174,11 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
 
   Widget _build3DModelViewer() {
     // Use model_viewer_plus which has built-in AR via WebXR
-    final modelUrl = _product!.arAssetUrl ??
+    final modelUrl = _product!.arAssetUrl ?? 
         'https://modelviewer.dev/shared-assets/models/Astronaut.glb';
-
+    
     final selectedColor = _colorVariants[_selectedColorIndex];
-
+    
     return Container(
       color: selectedColor,
       child: ModelViewer(
@@ -250,7 +253,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
         ),
       );
     }
-
+    
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -275,8 +278,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
                 children: [
                   if (_product!.has3DModel)
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       margin: const EdgeInsets.only(right: 8),
                       decoration: BoxDecoration(
                         color: AppTheme.primaryColor,
@@ -362,8 +364,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
             children: [
               // Instructions
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 margin: const EdgeInsets.only(bottom: 16),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.1),
@@ -388,7 +389,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
                   ],
                 ),
               ),
-
+              
               // Action Buttons
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -459,8 +460,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
   Future<void> _captureSnapshot() async {
     try {
       // Capture the view
-      final boundary = _arViewKey.currentContext?.findRenderObject()
-          as RenderRepaintBoundary?;
+      final boundary = _arViewKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
       if (boundary == null) return;
 
       final image = await boundary.toImage(pixelRatio: 2.0);
@@ -555,8 +555,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
   void _addToWishlist() {
     if (_product == null) return;
     context.read<WishlistProvider>().toggleWishlist(_product!);
-    final isInWishlist =
-        context.read<WishlistProvider>().isInWishlist(_product!.id);
+    final isInWishlist = context.read<WishlistProvider>().isInWishlist(_product!.id);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -584,7 +583,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
             onTap: () => setState(() => _isAutoRotating = !_isAutoRotating),
           ),
           const SizedBox(height: 12),
-
+          
           // Color Picker
           _buildSideButton(
             icon: LucideIcons.palette,
@@ -596,7 +595,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
             }),
           ),
           const SizedBox(height: 12),
-
+          
           // Lighting Options
           _buildSideButton(
             icon: LucideIcons.sun,
@@ -608,7 +607,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
             }),
           ),
           const SizedBox(height: 12),
-
+          
           // Dimensions Toggle
           if (_product!.dimensions != null)
             _buildSideButton(
@@ -633,13 +632,12 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isActive
-              ? AppTheme.primaryColor
+          color: isActive 
+              ? AppTheme.primaryColor 
               : Colors.black.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(12),
-          border: isActive
-              ? Border.all(
-                  color: AppTheme.primaryColor.withValues(alpha: 0.5), width: 2)
+          border: isActive 
+              ? Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.5), width: 2)
               : null,
         ),
         child: Column(
@@ -672,8 +670,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
         decoration: BoxDecoration(
           color: Colors.black.withValues(alpha: 0.7),
           borderRadius: BorderRadius.circular(16),
-          border:
-              Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.3)),
+          border: Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.3)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -794,24 +791,18 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
                       color: _colorVariants[index],
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: isSelected
-                            ? AppTheme.primaryColor
-                            : Colors.white.withValues(alpha: 0.3),
+                        color: isSelected ? AppTheme.primaryColor : Colors.white.withValues(alpha: 0.3),
                         width: isSelected ? 3 : 1,
                       ),
-                      boxShadow: isSelected
-                          ? [
-                              BoxShadow(
-                                color: AppTheme.primaryColor
-                                    .withValues(alpha: 0.5),
-                                blurRadius: 8,
-                              ),
-                            ]
-                          : null,
+                      boxShadow: isSelected ? [
+                        BoxShadow(
+                          color: AppTheme.primaryColor.withValues(alpha: 0.5),
+                          blurRadius: 8,
+                        ),
+                      ] : null,
                     ),
-                    child: isSelected
-                        ? const Icon(LucideIcons.check,
-                            color: Colors.white, size: 16)
+                    child: isSelected 
+                        ? const Icon(LucideIcons.check, color: Colors.white, size: 16)
                         : null,
                   ),
                 );
@@ -848,7 +839,7 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
               ),
             ),
             const SizedBox(height: 10),
-
+            
             // Lighting Presets
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -862,8 +853,8 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppTheme.primaryColor
+                        color: isSelected 
+                            ? AppTheme.primaryColor 
                             : Colors.white.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -890,9 +881,9 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
                 );
               }),
             ),
-
+            
             const SizedBox(height: 12),
-
+            
             // Exposure Slider
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -906,15 +897,13 @@ class _ARViewerScreenState extends State<ARViewerScreen> {
                       inactiveTrackColor: Colors.white.withValues(alpha: 0.3),
                       thumbColor: AppTheme.primaryColor,
                       trackHeight: 3,
-                      thumbShape:
-                          const RoundSliderThumbShape(enabledThumbRadius: 6),
+                      thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                     ),
                     child: Slider(
                       value: _exposureValue,
                       min: 0.1,
                       max: 2.0,
-                      onChanged: (value) =>
-                          setState(() => _exposureValue = value),
+                      onChanged: (value) => setState(() => _exposureValue = value),
                     ),
                   ),
                 ),
