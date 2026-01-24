@@ -60,7 +60,8 @@ class WishlistScreen extends StatelessWidget {
               return ProductCard(
                 product: product,
                 isInWishlist: true,
-                onTap: () => Navigator.pushNamed(context, '/product/${product.id}'),
+                onTap: () =>
+                    Navigator.pushNamed(context, '/product/${product.id}'),
                 onAddToCart: () {
                   cart.addToCart(product);
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -152,12 +153,14 @@ class WishlistScreen extends StatelessWidget {
     );
   }
 
-  void _showClearWishlistDialog(BuildContext context, WishlistProvider wishlist) {
+  void _showClearWishlistDialog(
+      BuildContext context, WishlistProvider wishlist) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Clear Wishlist'),
-        content: const Text('Are you sure you want to remove all items from your wishlist?'),
+        content: const Text(
+            'Are you sure you want to remove all items from your wishlist?'),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         actions: [
           TextButton(

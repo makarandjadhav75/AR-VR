@@ -18,7 +18,7 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
     with SingleTickerProviderStateMixin {
   final MockDataService _dataService = MockDataService();
   late AnimationController _animationController;
-  
+
   List<Product> _products = [];
   int _currentProductIndex = 0;
   bool _isLoading = true;
@@ -32,7 +32,7 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
       duration: const Duration(seconds: 20),
       vsync: this,
     )..repeat();
-    
+
     _animationController.addListener(() {
       setState(() {
         _rotationAngle = _animationController.value * 360;
@@ -63,8 +63,7 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
           _buildVREnvironment(),
 
           // Product Display
-          if (!_isLoading && _products.isNotEmpty)
-            _buildProductShowcase(),
+          if (!_isLoading && _products.isNotEmpty) _buildProductShowcase(),
 
           // Top Bar
           _buildTopBar(),
@@ -100,7 +99,7 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
 
   Widget _buildProductShowcase() {
     final product = _products[_currentProductIndex];
-    
+
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -190,9 +189,9 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
               ),
             ),
           ),
-          
+
           const SizedBox(height: 40),
-          
+
           // Product Name
           Text(
             product.name,
@@ -203,9 +202,9 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
             ),
             textAlign: TextAlign.center,
           ),
-          
+
           const SizedBox(height: 8),
-          
+
           // Price
           Text(
             '₹${product.price.toStringAsFixed(2)}',
@@ -331,9 +330,9 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 20),
-              
+
               // Navigation Buttons
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -432,9 +431,9 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
 
   Widget _buildProductInfoPanel() {
     if (_products.isEmpty) return const SizedBox.shrink();
-    
+
     final product = _products[_currentProductIndex];
-    
+
     return Positioned(
       right: 16,
       top: MediaQuery.of(context).size.height * 0.3,
@@ -479,7 +478,8 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
             const SizedBox(height: 12),
             _buildInfoButton(
               icon: LucideIcons.info,
-              onTap: () => Navigator.pushNamed(context, '/product/${product.id}'),
+              onTap: () =>
+                  Navigator.pushNamed(context, '/product/${product.id}'),
             ),
             const SizedBox(height: 12),
             _buildInfoButton(
@@ -513,7 +513,8 @@ class _VRShowroomScreenState extends State<VRShowroomScreen>
 
   void _previousProduct() {
     setState(() {
-      _currentProductIndex = (_currentProductIndex - 1 + _products.length) % _products.length;
+      _currentProductIndex =
+          (_currentProductIndex - 1 + _products.length) % _products.length;
     });
   }
 
@@ -625,16 +626,18 @@ class _VRGridPainter extends CustomPainter {
 
     for (int i = -gridCount; i <= gridCount; i++) {
       final offset = i * gridSize;
-      
+
       // Horizontal lines with perspective
       final y1 = centerY + offset * 0.5;
       final y2 = centerY + offset * 0.5;
-      
+
       if (y1 > 0 && y1 < size.height) {
         canvas.drawLine(
           Offset(0, y1),
           Offset(size.width, y2),
-          paint..color = Colors.cyan.withOpacity(0.05 + (1 - (offset.abs() / (gridCount * gridSize))) * 0.1),
+          paint
+            ..color = Colors.cyan.withOpacity(
+                0.05 + (1 - (offset.abs() / (gridCount * gridSize))) * 0.1),
         );
       }
     }
@@ -644,7 +647,7 @@ class _VRGridPainter extends CustomPainter {
       final angle = (i * 10 + rotationAngle) * 3.14159 / 180;
       final endX = centerX + size.width * 0.8 * (angle.abs() % 1);
       final endY = centerY + size.height * 0.8 * (angle.abs() % 1);
-      
+
       canvas.drawLine(
         Offset(centerX, centerY),
         Offset(

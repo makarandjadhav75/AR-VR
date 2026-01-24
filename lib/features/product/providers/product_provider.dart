@@ -10,10 +10,10 @@ class ProductProvider extends ChangeNotifier {
   List<Product> _arProducts = [];
   Product? _selectedProduct;
   List<Product> _relatedProducts = [];
-  
+
   bool _isLoading = false;
   String? _error;
-  
+
   ProductCategory? _selectedCategory;
   String _searchQuery = '';
   String _sortBy = 'newest';

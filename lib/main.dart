@@ -12,20 +12,20 @@ import 'features/ar_viewer/providers/ar_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Initialize Hive for local storage
   await Hive.initFlutter();
-  
+
   // Initialize storage service
   final storageService = StorageService();
   await storageService.init();
-  
+
   // Set preferred orientations
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-  
+
   // Set system UI overlay style
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -35,13 +35,13 @@ void main() async {
       systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
-  
+
   runApp(ARShopApp(storageService: storageService));
 }
 
 class ARShopApp extends StatelessWidget {
   final StorageService storageService;
-  
+
   const ARShopApp({super.key, required this.storageService});
 
   @override
@@ -77,7 +77,7 @@ class _AppContentState extends State<_AppContent> {
     final cartProvider = context.read<CartProvider>();
     final wishlistProvider = context.read<WishlistProvider>();
     final arProvider = context.read<ARProvider>();
-    
+
     await Future.wait([
       cartProvider.loadCart(),
       wishlistProvider.loadWishlist(),

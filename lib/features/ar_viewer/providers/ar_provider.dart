@@ -14,11 +14,11 @@ class ARProvider extends ChangeNotifier {
   List<ARAnchor> _placedAnchors = [];
   ARAnchor? _selectedAnchor;
   LightEstimate? _lightEstimate;
-  
+
   Product? _currentProduct;
   double _currentScale = 1.0;
   double _currentRotation = 0.0;
-  
+
   bool _isPlaneDetectionEnabled = true;
   bool _showPlaneOverlay = true;
   PlaneType _preferredPlaneType = PlaneType.horizontal;
@@ -41,8 +41,9 @@ class ARProvider extends ChangeNotifier {
   PlaneType get preferredPlaneType => _preferredPlaneType;
   List<ARSnapshot> get snapshots => _snapshots;
 
-  bool get isReady => _sessionState == ARSessionState.ready || 
-                      _sessionState == ARSessionState.tracking;
+  bool get isReady =>
+      _sessionState == ARSessionState.ready ||
+      _sessionState == ARSessionState.tracking;
   bool get hasPlacedProducts => _placedAnchors.isNotEmpty;
 
   Future<void> initializeSession() async {
@@ -51,7 +52,7 @@ class ARProvider extends ChangeNotifier {
 
     // Simulate AR initialization
     await Future.delayed(const Duration(milliseconds: 500));
-    
+
     _sessionState = ARSessionState.ready;
     notifyListeners();
   }
@@ -134,7 +135,8 @@ class ARProvider extends ChangeNotifier {
   void updateScale(double scale) {
     _currentScale = scale.clamp(0.1, 3.0);
     if (_selectedAnchor != null) {
-      final index = _placedAnchors.indexWhere((a) => a.id == _selectedAnchor!.id);
+      final index =
+          _placedAnchors.indexWhere((a) => a.id == _selectedAnchor!.id);
       if (index >= 0) {
         _placedAnchors[index] = _selectedAnchor!.copyWith(scale: _currentScale);
         _selectedAnchor = _placedAnchors[index];
@@ -146,9 +148,11 @@ class ARProvider extends ChangeNotifier {
   void updateRotation(double rotation) {
     _currentRotation = rotation % 360;
     if (_selectedAnchor != null) {
-      final index = _placedAnchors.indexWhere((a) => a.id == _selectedAnchor!.id);
+      final index =
+          _placedAnchors.indexWhere((a) => a.id == _selectedAnchor!.id);
       if (index >= 0) {
-        _placedAnchors[index] = _selectedAnchor!.copyWith(rotation: _currentRotation);
+        _placedAnchors[index] =
+            _selectedAnchor!.copyWith(rotation: _currentRotation);
         _selectedAnchor = _placedAnchors[index];
       }
     }
@@ -159,7 +163,8 @@ class ARProvider extends ChangeNotifier {
     _currentScale = 1.0;
     _currentRotation = 0.0;
     if (_selectedAnchor != null) {
-      final index = _placedAnchors.indexWhere((a) => a.id == _selectedAnchor!.id);
+      final index =
+          _placedAnchors.indexWhere((a) => a.id == _selectedAnchor!.id);
       if (index >= 0) {
         _placedAnchors[index] = _selectedAnchor!.copyWith(
           scale: 1.0,

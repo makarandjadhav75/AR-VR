@@ -154,7 +154,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               (index) => Container(
                                 width: _selectedImageIndex == index ? 24 : 8,
                                 height: 8,
-                                margin: const EdgeInsets.symmetric(horizontal: 4),
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 4),
                                 decoration: BoxDecoration(
                                   color: _selectedImageIndex == index
                                       ? AppTheme.primaryColor
@@ -183,7 +184,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 borderRadius: BorderRadius.circular(25),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: AppTheme.primaryColor.withOpacity(0.4),
+                                    color:
+                                        AppTheme.primaryColor.withOpacity(0.4),
                                     blurRadius: 12,
                                     offset: const Offset(0, 4),
                                   ),
@@ -201,7 +203,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    product.has3DModel ? 'View in 3D' : 'View in AR',
+                                    product.has3DModel
+                                        ? 'View in 3D'
+                                        : 'View in AR',
                                     style: const TextStyle(
                                       color: Colors.white,
                                       fontWeight: FontWeight.w600,
@@ -223,7 +227,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   padding: const EdgeInsets.all(20),
                   decoration: const BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(24)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,7 +255,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             ),
                           ),
                           const Spacer(),
-                          const Icon(LucideIcons.star, size: 16, color: Colors.amber),
+                          const Icon(LucideIcons.star,
+                              size: 16, color: Colors.amber),
                           const SizedBox(width: 4),
                           Text(
                             product.rating.toStringAsFixed(1),
@@ -522,7 +528,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     child: ElevatedButton(
                       onPressed: product.inStock
                           ? () {
-                              cartProvider.addToCart(product, quantity: _quantity);
+                              cartProvider.addToCart(product,
+                                  quantity: _quantity);
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
