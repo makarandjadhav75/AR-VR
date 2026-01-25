@@ -355,8 +355,7 @@ class CartScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: fontSize,
             fontWeight: isBold ? FontWeight.bold : FontWeight.w600,
-            color: valueColor ??
-                (isBold ? AppTheme.primaryColor : AppTheme.textPrimary),
+            color: valueColor ?? (isBold ? AppTheme.primaryColor : AppTheme.textPrimary),
           ),
         ),
       ],
@@ -368,8 +367,7 @@ class CartScreen extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Clear Cart'),
-        content: const Text(
-            'Are you sure you want to remove all items from your cart?'),
+        content: const Text('Are you sure you want to remove all items from your cart?'),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         actions: [
           TextButton(

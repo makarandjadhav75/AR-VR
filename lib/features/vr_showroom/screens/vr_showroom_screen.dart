@@ -645,9 +645,8 @@ class _VRGridPainter extends CustomPainter {
     // Draw radial lines from center
     for (int i = 0; i < 36; i++) {
       final angle = (i * 10 + rotationAngle) * 3.14159 / 180;
-      // Using angle for radial calculation
-      final _ = centerX + size.width * 0.8 * (angle.abs() % 1);
-      final __ = centerY + size.height * 0.8 * (angle.abs() % 1);
+      final endX = centerX + size.width * 0.8 * (angle.abs() % 1);
+      final endY = centerY + size.height * 0.8 * (angle.abs() % 1);
 
       canvas.drawLine(
         Offset(centerX, centerY),
